@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Builder - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- AURORA BOREALIS BACKGROUND -->
+  <div class="aurora-bg">
+    <div class="stars">
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+    </div>
+    <div class="aurora-wrap">
+      <div class="aurora-band band-1"></div>
+      <div class="aurora-band band-2"></div>
+      <div class="aurora-band band-3"></div>
+      <div class="aurora-band band-4"></div>
+    </div>
+    <div class="mountains"></div>
+    <div class="ground"></div>
+    <div class="snow-glow"></div>
+    <div class="snowfall"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-layer">
+
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <div class="track-icon">&#128646;</div>
+      <h1>Track Builder</h1>
+      <p class="subtitle">Unit 9 - Social Issues | Sentence Builder</p>
+      <div class="start-info">
+        <h3>How to Play</h3>
+        <ul>
+          <li>Drag rail pieces from the depot into the correct track slots</li>
+          <li>Or click a piece, then click a slot to place it</li>
+          <li>Click a filled slot to remove the piece back</li>
+          <li>Press "Check Track" when all slots are filled</li>
+          <li>Correct track = the train runs through!</li>
+          <li>3 wrong checks = sentence comes back later</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="startGame()">Build Tracks</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+      <div class="game-container">
+
+        <div class="top-bar">
+          <div>
+            <span class="stat-lbl">Progress</span>
+            <span class="stat-val" id="progress-val">0 / 14</span>
+          </div>
+          <span class="stat-lbl" id="mistakes-lbl">Mistakes: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="game-layout">
+
+          <!-- LEFT: Track + Depot -->
+          <div class="left-panel">
+            <div class="track-area">
+              <div class="track-label">&#128646; Railway Track — place rails in order</div>
+              <div class="rail-slots" id="rail-slots"></div>
+              <div class="track-line"></div>
+              <div class="train-anim" id="train-anim">&#128646;</div>
+            </div>
+            <div class="depot-area" id="depot-area"></div>
+          </div>
+
+          <!-- RIGHT: Vocab + Check + Reset + Feedback + Next -->
+          <div class="right-panel">
+            <div class="vocab-hint">
+              <div class="hint-label">Vocabulary</div>
+              <div class="hint-word" id="hint-word"></div>
+              <div class="hint-def" id="hint-def"></div>
+            </div>
+            <button class="check-btn" id="check-btn" onclick="checkAnswer()" disabled>&#128646; Check Track</button>
+            <button class="reset-btn" onclick="resetCurrent()">&#8634; Reset Rails</button>
+            <div class="feedback" id="feedback"></div>
+            <button class="next-btn" id="next-btn" onclick="nextRound()">Next Track</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen">
+      <div class="end-card">
+        <div class="trophy" id="end-emoji">&#127776;</div>
+        <h2>All Tracks Built!</h2>
+        <p class="end-sub">The train journeys under the Northern Lights!</p>
+        <div class="end-stats">
+          <div class="end-stat">
+            <div class="stat-num" id="final-completed">14</div>
+            <div class="stat-label">Tracks</div>
+          </div>
+          <div class="end-stat">
+            <div class="stat-num" id="final-mistakes">0</div>
+            <div class="stat-label">Derails</div>
+          </div>
+        </div>
+        <div class="vocab-review">
+          <h4>Vocabulary Review</h4>
+          <table class="vocab-table">
+            <thead><tr><th>Word</th><th>Meaning</th><th>Sentence</th><th></th></tr></thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn" onclick="startGame()">Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
