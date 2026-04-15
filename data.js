@@ -1,23 +1,21 @@
 /**
  * DATA.JS - Track Builder
  * =========================
- * 14 câu Sentence Builder từ Slide 34-36.
+ * 12 câu Sentence Builder.
  * Kéo thả "thanh ray" vào đúng vị trí trên đường ray.
  */
 
 const QUESTIONS = [
-  { pieces: ["on", "social media", "I", "photos", "share"], answer: ["I", "share", "photos", "on", "social media"], sentence: "I share photos on social media.", vocabWord: "social media", vocabDef: "websites/apps where people share their photos" },
-  { pieces: ["many images", "on", "her phone", "she", "sees"], answer: ["she", "sees", "many images", "on", "her phone"], sentence: "She sees many images on her phone.", vocabWord: "images", vocabDef: "pictures you see online or in real life" },
-  { pieces: ["in my class", "normal people", "are", "there"], answer: ["there", "are", "normal people", "in my class"], sentence: "There are normal people in my class.", vocabWord: "normal people", vocabDef: "people like you and me, not famous" },
-  { pieces: ["his friend", "he", "helps", "behaviour", "shows good"], answer: ["he", "shows good", "behaviour", "helps", "his friend"], sentence: "He shows good behaviour and helps his friend.", vocabWord: "behaviour", vocabDef: "how someone acts" },
-  { pieces: ["student", "another", "hits", "he", "violence", "physical", "is", "This"], answer: ["he", "hits", "another", "student", "This", "is", "physical", "violence"], sentence: "He hits another student. This is physical violence.", vocabWord: "physical violence", vocabDef: "hurting someone's body (e.g. hitting, kicking)" },
-  { pieces: ["in class", "silence", "in", "sits", "he"], answer: ["he", "sits", "in", "silence", "in class"], sentence: "He sits in silence in class.", vocabWord: "in silence", vocabDef: "without speaking or making noise" },
-  { pieces: ["big", "difference", "I", "see", "a"], answer: ["I", "see", "a", "big", "difference"], sentence: "I see a big difference.", vocabWord: "difference", vocabDef: "the way something is not the same as something else" },
-  { pieces: ["before exams", "feels", "he", "pressure", "academic"], answer: ["he", "feels", "academic", "pressure", "before exams"], sentence: "He feels academic pressure before exams.", vocabWord: "academic pressure", vocabDef: "stress from school work and studying" },
-  { pieces: ["parents", "expectations", "high", "have", "his"], answer: ["his", "parents", "have", "high", "expectations"], sentence: "His parents have high expectations.", vocabWord: "family expectations", vocabDef: "what your family wants you to do or achieve" },
-  { pieces: ["these", "reasons", "main", "are", "the"], answer: ["these", "are", "the", "main", "reasons"], sentence: "These are the main reasons.", vocabWord: "main reasons", vocabDef: "the most important reasons" },
-  { pieces: ["students", "issue", "for", "a", "is", "this", "common"], answer: ["this", "is", "a", "common", "issue", "for", "students"], sentence: "This is a common issue for students.", vocabWord: "common issue", vocabDef: "a problem that many people have" },
-  { pieces: ["after school", "centre", "studies", "she", "at", "an", "educational"], answer: ["she", "studies", "at", "an", "educational", "centre", "after school"], sentence: "She studies at an educational centre after school.", vocabWord: "educational centre", vocabDef: "a place where people go to study or learn" },
-  { pieces: ["students", "survey", "gives", "the", "teacher", "a"], answer: ["the", "teacher", "gives", "a", "survey", "students"], sentence: "The teacher gives a survey to students.", vocabWord: "survey", vocabDef: "a set of questions used to collect information" },
-  { pieces: ["secondary school", "studies", "at", "he", "a"], answer: ["he", "studies", "at", "a", "secondary school"], sentence: "He studies at a secondary school.", vocabWord: "secondary school", vocabDef: "a school for teenagers" }
+  { pieces: ["at the bus stop", "gather", "people", "in the morning"], answer: ["people", "gather", "at the bus stop", "in the morning"], sentence: "People gather at the bus stop in the morning.", vocabWord: "gather", vocabDef: "to come together in one place" },
+  { pieces: ["his team", "in the game", "he", "supports"], answer: ["he", "supports", "his team", "in the game"], sentence: "He supports his team in the game.", vocabWord: "supports", vocabDef: "to help or encourage someone" },
+  { pieces: ["in team success", "plays a part", "hard work"], answer: ["hard work", "plays a part", "in team success"], sentence: "Hard work plays a part in team success.", vocabWord: "plays a part", vocabDef: "to have a role or contribute to something" },
+  { pieces: ["maps", "depend on", "we", "when traveling"], answer: ["we", "depend on", "maps", "when traveling"], sentence: "We depend on maps when traveling.", vocabWord: "depend on", vocabDef: "to rely on or need something" },
+  { pieces: ["grows rice well", "the farm", "this year", "It", "is fertile"], answer: ["the farm", "grows rice well", "this year", "It", "is fertile"], sentence: "The farm grows rice well this year. It is fertile.", vocabWord: "fertile", vocabDef: "good for growing crops" },
+  { pieces: ["has many tasks", "she", "at school", "today", "It is", "considerable"], answer: ["she", "has many tasks", "at school", "today", "It is", "considerable"], sentence: "She has many tasks at school today. It is considerable.", vocabWord: "considerable", vocabDef: "large in amount or size" },
+  { pieces: ["in the morning", "they", "go to pray", "They are", "religious", "often"], answer: ["they", "often", "go to pray", "in the morning", "They are", "religious"], sentence: "They often go to pray in the morning. They are religious.", vocabWord: "religious", vocabDef: "relating to religion or belief in God" },
+  { pieces: ["from long ago", "we see", "old photos", "It is", "historical"], answer: ["we see", "old photos", "from long ago", "It is", "historical"], sentence: "We see old photos from long ago. It is historical.", vocabWord: "historical", vocabDef: "relating to or belonging to the past" },
+  { pieces: ["in the field", "they dig", "old bones", "It is", "archaeological"], answer: ["they dig", "old bones", "in the field", "It is", "archaeological"], sentence: "They dig old bones in the field. It is archaeological.", vocabWord: "archaeological", vocabDef: "relating to the study of ancient remains" },
+  { pieces: ["in this school", "she is", "the main teacher", "is principal"], answer: ["she is", "the main teacher", "in this school", "is principal"], sentence: "She is the main teacher in this school. She is principal.", vocabWord: "principal", vocabDef: "the head teacher of a school" },
+  { pieces: ["needs help", "the small child", "every day", "It is", "dependent"], answer: ["the small child", "needs help", "every day", "It is", "dependent"], sentence: "The small child needs help every day. It is dependent.", vocabWord: "dependent", vocabDef: "needing help or support from others" },
+  { pieces: ["new shops", "the town", "builds", "every year", "It is", "developing"], answer: ["the town", "builds", "new shops", "every year", "It is", "developing"], sentence: "The town builds new shops every year. It is developing.", vocabWord: "developing", vocabDef: "growing and becoming more advanced" }
 ];
